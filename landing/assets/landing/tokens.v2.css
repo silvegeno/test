@@ -47,14 +47,20 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 :root {
-  color-scheme: dark;
-  --bg: #101311;
-  --panel: #171b18;
-  --panel-hover: #1c221e;
-  --line: #303832;
-  --muted: #9ca79d;
-  --text: #f0f4ed;
-  --accent: #c8f169;
+  color-scheme: light;
+  --bg: #f5f7f0;
+  --panel: #ffffff;
+  --panel-hover: #eef2e3;
+  --panel-alt: #eaeee0;
+  --line: #d7dfc8;
+  --line-strong: #c2cdae;
+  --muted: #5b6553;
+  --text: #131711;
+  --text-soft: #3b4535;
+  --accent: #447006;
+  --accent-fill: #c8f169;
+  --accent-fill-hover: #b8e455;
+  --shadow: 0 18px 50px rgba(28, 42, 14, .10);
   --sans: "Manrope", "Segoe UI", sans-serif;
   --mono: "DM Mono", "Cascadia Code", monospace;
   --content: min(100% - 48px, 1040px);
