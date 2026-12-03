@@ -5,12 +5,13 @@
 переводит заголовки и описания на русский и отдаёт страницу + JSON. Учебный демо-проект в репозитории
 `silvegeno/test`, рабочая ветка `feature/rss-ai-news`.
 
-Актуально на 23.11.2026: публичный лендинг и лента открыты без регистрации. Назначение лендинга —
+Актуально на 03.12.2026: публичный лендинг и лента открыты без регистрации. Назначение лендинга —
 показать RSS-пример для сайта или компании; кнопка демо ведёт на `/app/`.
 
 ## Стек
 - Python 3.14, FastAPI + Uvicorn, feedparser 6.x, `translate` (неофициальный клиент Microsoft Translator).
-- Фронтенд — чистый HTML/CSS/JS без сборки: `web/index.html`, `static/app.js`, `static/styles.css`.
+- Фронтенд — чистый HTML/CSS/JS без сборки: `web/index.html`, `static/app.js`, `static/styles.v2.css`.
+  Обе страницы (`/` и `/app/`) — светлая тема; токены живут отдельно у лендинга и у приложения.
 - Контейнер: `python:3.14-slim`, пользователь 10001, read-only rootfs, tmpfs `/tmp` 16 МБ, `cap_drop: ALL`.
 - CI (`.github/workflows/ci.yml`): unittest, py_compile, `docker build` на push в `feature/rss-ai-news` и на PR в `main`.
 
@@ -20,7 +21,7 @@ app.py                  FastAPI: GET / (страница), /health, /api/news?li
 rss_news.py             parse_rss(), translate_to_ru(), print_rss(); CLI-режим запускается напрямую
 web/index.html          единственная страница интерфейса
 static/app.js           fetch /api/news, рендер карточек, экранирование через textContent
-static/styles.css       оформление
+static/styles.v2.css    оформление (светлая тема)
 tests/test_rss_news.py  разбор локального сэмпла RSS, без сети
 Dockerfile, docker-compose.yml, .dockerignore, .env.example
 ```
